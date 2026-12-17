@@ -1,0 +1,73 @@
+<div class="kit" id="kit">
+<div class="tabs" role="tablist" aria-label="交接工具">
+<button role="tab" id="t-dir" aria-controls="p-dir" aria-selected="true">① 目录</button>
+<button role="tab" id="t-name" aria-controls="p-name" aria-selected="false" tabindex="-1">② 命名检查</button>
+<button role="tab" id="t-idx" aria-controls="p-idx" aria-selected="false" tabindex="-1">③ 资料索引</button>
+<button role="tab" id="t-bak" aria-controls="p-bak" aria-selected="false" tabindex="-1">④ 备份核对</button>
+<button role="tab" id="t-drill" aria-controls="p-drill" aria-selected="false" tabindex="-1">⑤ 恢复演练</button>
+<button role="tab" id="t-hand" aria-controls="p-hand" aria-selected="false" tabindex="-1">⑥ 交接一页纸</button>
+<button role="tab" id="t-aud" aria-controls="p-aud" aria-selected="false" tabindex="-1">对话自检</button>
+</div>
+<div role="tabpanel" id="p-dir" aria-labelledby="t-dir" class="pane">
+<p class="src">对话只说「00–09 共 10 个文件夹」，没给名称。下面的名称是建议值，复制命令到自己电脑上运行即可建好目录。本站不上传任何东西。</p>
+<label>根目录名 <input id="d-root" value="家庭数字资料"></label>
+<div class="two"><pre id="d-tree" aria-label="目录树"></pre><div class="tw"><table id="d-tab"></table></div></div>
+<div class="row"><label>系统 <select id="d-os"><option value="sh">macOS / Linux（终端）</option><option value="ps">Windows（PowerShell）</option></select></label><button type="button" class="btn" id="d-copy">复制建目录命令</button><span class="msg" id="d-msg" role="status"></span></div>
+<pre id="d-script"></pre>
+</div>
+<div role="tabpanel" id="p-name" aria-labelledby="t-name" class="pane" hidden>
+<p class="src">规则来自对话：<b>YYYYMMDD_描述_版本.ext</b>（版本写成 v01、v02）。一行贴一个文件名，检查并给出建议名；「2026-3-15」「2026年3月15日」这类写法会自动换成 8 位日期。</p>
+<label for="n-in">文件名，一行一个</label><textarea id="n-in" rows="6"></textarea>
+<div class="row"><button type="button" class="btn" id="n-run">检查</button><span class="msg" id="n-sum" role="status"></span></div>
+<div class="tw"><table id="n-tab"></table></div>
+</div>
+<div role="tabpanel" id="p-idx" aria-labelledby="t-idx" class="pane" hidden>
+<p class="src">索引只记「有什么、在哪里、官方工具状态、处理意愿」，<b>不写任何密码、卡号、证件号</b>。输入里像密码、手机号、身份证号、银行卡号的内容会被拦下。</p>
+<form id="i-form" class="grid">
+<label>资料名称 <input name="name" required></label>
+<label>类别 <select name="cat"></select></label>
+<label>存放位置 <input name="where" placeholder="如：家用 NAS / 移动硬盘 A"></label>
+<label>官方工具状态 <select name="tool"><option>不适用</option><option>已设置</option><option>未设置</option><option>不确定</option></select></label>
+<label>处理意愿 <input name="wish" placeholder="如：保留给子女 / 到期删除"></label>
+<label>最近核对 <input name="checked" type="date"></label>
+<div class="row"><button type="submit" class="btn">加入索引</button><span class="msg" id="i-msg" role="status"></span></div>
+</form>
+<div class="tw"><table id="i-tab"></table></div>
+<div class="row"><button type="button" class="btn ghost" id="i-csv">导出 CSV</button></div>
+</div>
+<div role="tabpanel" id="p-bak" aria-labelledby="t-bak" class="pane" hidden>
+<p class="src">季度 / 半年 / 年度三档来自对话；每档的检查项和 3-2-1 规则是建议值。</p>
+<div class="two">
+<fieldset><legend>上次核对日期</legend><div id="b-dates"></div><label>今天 <input id="b-today" type="date"></label></fieldset>
+<fieldset><legend>3-2-1 自查</legend>
+<label>副本份数（含原件）<input id="b-copies" type="number" min="0" max="9" value="2"></label>
+<label>存储介质种类 <input id="b-media" type="number" min="0" max="9" value="1"></label>
+<label><span>有异地副本（另一个住址或网盘）</span><input id="b-off" type="checkbox"></label>
+<p id="b-321" aria-live="polite"></p></fieldset>
+</div>
+<ul id="b-out" class="stamps"></ul>
+</div>
+<div role="tabpanel" id="p-drill" aria-labelledby="t-drill" class="pane" hidden>
+<p class="src">让家属<b>只拿文档</b>操作，你在旁边只记录不提示。对话说是 5 步但没写步骤，下面 5 步是建议值。</p>
+<ol id="r-steps" class="steps"></ol>
+<p class="verdict" id="r-out" aria-live="polite"></p>
+<div class="row"><button type="button" class="btn ghost" id="r-reset">清空记录</button><button type="button" class="btn ghost" id="r-json">导出演练记录</button></div>
+</div>
+<div role="tabpanel" id="p-hand" aria-labelledby="t-hand" class="pane" hidden>
+<p class="src">填完点「打印」，得到一张可以放进档案袋的交接说明。不要写密码；只写「东西在哪、找谁、走哪个官方渠道」。</p>
+<form id="h-form" class="grid">
+<label>交接人称呼 <input name="from"></label><label>接收人称呼 <input name="to"></label>
+<label>索引表在哪里 <input name="index" placeholder="如：档案袋内第 1 页 / NAS 00_索引与说明"></label>
+<label>备份介质在哪里 <input name="media" placeholder="如：书房抽屉移动硬盘 A；父母家硬盘 B"></label>
+<label>可咨询的专业人士 <input name="pro" placeholder="如：某律师事务所（只写机构名）"></label>
+<label>最近一次恢复演练 <input name="drill" type="date"></label>
+</form>
+<p class="msg" id="h-msg" role="status"></p>
+<div class="sheet" id="h-sheet"></div>
+<div class="row"><button type="button" class="btn" id="h-print">打印交接一页纸</button></div>
+</div>
+<div role="tabpanel" id="p-aud" aria-labelledby="t-aud" class="pane" hidden>
+<p class="src">复核对话里给出和没给出的东西。✓ 对得上，✗ 缺失或无法复核。</p>
+<ul id="a-out" class="aud"></ul>
+</div>
+</div>

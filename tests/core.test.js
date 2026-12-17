@@ -1,0 +1,28 @@
+// 核心测试：node tests/core.test.js
+const S = require("../data/seed.js"), H = require("../lib/core.js"), fs = require("fs");
+const res = []; const t = (n, ok, info) => res.push({ name: n, ok: !!ok, info: info === undefined ? "" : String(info) });
+t("10 个文件夹 00–09", S.folders.length === 10 && S.folders.every((f, i) => f[0].startsWith(String(i).padStart(2, "0") + "_")));
+t("目录树首行是根目录", H.tree(S, "我家")[0] === "我家/" && H.tree(S)[10].startsWith("└─ 09_"));
+t("bash 命令 10 行 mkdir -p", (s => s.split("\n").length === 10 && s.startsWith('mkdir -p "家庭数字资料/00_'))(H.script(S, "", "sh")));
+t("PowerShell 命令用反斜杠", /家庭数字资料\\00_/.test(H.script(S, "", "ps")));
+t("示例文件名合格", H.checkName(S.naming.example).ok);
+t("2026-3-15 房产证.pdf → 20260315_房产证_v01.pdf", H.checkName("2026-3-15 房产证.pdf").suggest === "20260315_房产证_v01.pdf", H.checkName("2026-3-15 房产证.pdf").suggest);
+t("中文日期 2025年10月1日 被识别", H.checkName("2025年10月1日 国庆合影.jpg").suggest === "20251001_国庆合影_v01.jpg");
+t("2 月 30 日判为日期不存在", H.checkName("20260230_体检_v01.pdf").issues.indexOf("日期不存在") >= 0);
+t("v1 提示改成 v01", H.checkName("20260101_体检_v1.pdf").suggest === "20260101_体检_v01.pdf");
+t("文件名含「密码」被报出，建议名去掉", (r => !r.ok && !/密码/.test(r.suggest))(H.checkName("20260101_网银密码_v01.txt")));
+t("缺扩展名被报出", H.checkName("20260101_说明_v01").issues.indexOf("缺扩展名") >= 0);
+t("scan：手机号、身份证号、银行卡号", JSON.stringify(H.scan("13812345678 110101199003071234 6222020200112233445")) === JSON.stringify(["手机号", "身份证号", "银行卡号"]));
+t("scan：普通文字不报", H.scan("房产证扫描件 放在书房抽屉").length === 0);
+t("addMonths：8 月 31 日 + 6 个月 = 2 月 28 日", H.addMonths("2026-08-31", 6) === "2027-02-28");
+const b = H.backupDue(S, { q: "2026-08-01", h: "2026-09-30", y: "" }, "2026-12-17");
+t("季度核对逾期 46 天", b[0].state === "overdue" && b[0].left === -46);
+t("半年核对还有 103 天", b[1].left === 103 && b[1].state === "ok");
+t("年度没做过", b[2].state === "never");
+t("3-2-1：2 份 1 种介质无异地 → 3 个缺口", H.rule321(2, 1, false).miss.length === 3);
+t("3-2-1：3 份 2 种 有异地 → 通过", H.rule321(3, 2, true).ok);
+t("演练：全部完成无提示 → 家属可独立完成", H.drill(S.drill.map(() => ({ pass: true, helped: false, min: 5 }))).verdict === "家属可独立完成");
+t("演练：有提示 → 需要协助", /需要协助/.test(H.drill(S.drill.map((x, i) => ({ pass: true, helped: i === 2, min: 5 }))).verdict));
+t("自检：一年核对 7 次", /一年共 7 次/.test(H.audit(S).find(x => x.id === "FREQ").text));
+const pass = res.filter(r => r.ok).length; fs.writeFileSync(__dirname + "/core_result.json", JSON.stringify({ pass, total: res.length, res }, null, 1));
+res.forEach(r => console.log((r.ok ? "PASS " : "FAIL ") + r.name + (r.info ? "  · " + r.info : ""))); console.log(pass + "/" + res.length);

@@ -1,0 +1,116 @@
+{
+ "pass": 22,
+ "total": 22,
+ "res": [
+  {
+   "name": "10 个文件夹 00–09",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "目录树首行是根目录",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "bash 命令 10 行 mkdir -p",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "PowerShell 命令用反斜杠",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "示例文件名合格",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "2026-3-15 房产证.pdf → 20260315_房产证_v01.pdf",
+   "ok": true,
+   "info": "20260315_房产证_v01.pdf"
+  },
+  {
+   "name": "中文日期 2025年10月1日 被识别",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "2 月 30 日判为日期不存在",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "v1 提示改成 v01",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "文件名含「密码」被报出，建议名去掉",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "缺扩展名被报出",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "scan：手机号、身份证号、银行卡号",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "scan：普通文字不报",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "addMonths：8 月 31 日 + 6 个月 = 2 月 28 日",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "季度核对逾期 46 天",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "半年核对还有 103 天",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "年度没做过",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "3-2-1：2 份 1 种介质无异地 → 3 个缺口",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "3-2-1：3 份 2 种 有异地 → 通过",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "演练：全部完成无提示 → 家属可独立完成",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "演练：有提示 → 需要协助",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "自检：一年核对 7 次",
+   "ok": true,
+   "info": ""
+  }
+ ]
+}
