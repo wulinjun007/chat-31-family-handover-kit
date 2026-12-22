@@ -7,3 +7,5 @@
 - 18:43 工具 _tool.html / app.js / styles.css / _template.html 写好
 - 18:45 _content.py 10 节写好并渲染
 - 18:46 测试 core 22/22 UI 22/22（本地一轮）；去AI味 3–5 轮
+- 18:54 chat-31-family-handover-kit: create ok {id:1500535691, | push ok {ref:refs/heads/mai | branch ok {ref:refs/heads/g
+- 12-22 17:37 12-22 收尾：线上首页与 9 个资源 HEAD 全 200；main/gh-pages 仍为首版提交；线上 UI 测试只因根目录 favicon.ico 404 少 1 项；写入 trials/VERIFY.md 并重新渲染

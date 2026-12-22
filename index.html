@@ -126,7 +126,37 @@ bash trials/t3_par2.sh</code></pre>
 <div class=tw><table><tr><td>3</td><td>共享渲染器写死了「展开 12 张仓库评分卡」，本站只有 12 个仓库，数字是错的</td><td>增加 <code>_post.py</code> 渲染后按实际 SVG 数量改写</td><td>UI 测试断言按钮文字为「展开 12 张」</td></tr></table></div>
 <div class=tw><table><tr><td>4</td><td>截图发现首屏标题最后一个字「里」单独成行，且绕线扣压在「回、」上</td><td>标题右侧留出绕线扣的位置，缩小字号，「写在一个袋子里」不拆行</td><td>重新截图确认</td></tr></table></div>
 <div class=tw><table><tr><td>5</td><td>390px 手机截图里文件夹名在中间断开（「00_索引 / 与说明」），看起来像两个文件夹</td><td>目录表和索引表首列不换行，窄屏缩小字号</td><td>重新截图确认，且无横向溢出</td></tr></table></div></section>
-<section id="verify" class="sec"><header class="sh"><span class="sn">10</span><h2>验证</h2></header><p>（待上线后填写）</p></section></main>
+<section id="verify" class="sec"><header class="sh"><span class="sn">10</span><h2>验证</h2></header><p>验证时间：2026-12-22 17:37（上海时间）</p>
+<h3>自动化测试</h3>
+<div class=tw><table><tr><td>测试</td><td>结果</td></tr></table></div>
+<div class=tw><table><tr><td>核心计算 <code>node tests/core.test.js</code></td><td>22/22 通过</td></tr></table></div>
+<div class=tw><table><tr><td>界面 <code>node tests/ui.mjs</code>（本地 127.0.0.1:8951，12-17）</td><td>22/22 通过</td></tr></table></div>
+<div class=tw><table><tr><td>界面 <code>node tests/ui.mjs</code>（线上 GitHub Pages，12-22）</td><td>21/22；唯一未通过项是「无脚本报错」，原因是浏览器自动请求站点根目录的 https://wulinjun007.github.io/favicon.ico，该文件不存在（404）。页面自身引用的资源全部 200，其余 21 项全部通过</td></tr></table></div>
+<p>界面测试覆盖：两张 AI 图加载、10 个章节且最后一节为 verify、仓库表 12 行且评分卡按钮写 12 张、目录树 11 行、改根目录与 PowerShell 命令、命名检查（3 个中 1 个合格、建议名 20260315_房产证_v01.pdf）、索引里写密码被拦下、索引 CSV 下载、季度核对逾期 46 天、3-2-1 盖章、演练 5 步完成与「需要协助」、刷新保留、交接一页纸实时生成、写手机号禁止打印、自检 6 条、标签键盘切换、axe WCAG A/AA 0 违规、390px 无横向溢出。</p>
+<h3>Top 3 试跑</h3>
+<div class=tw><table><tr><td>仓库</td><td>结果</td><td>证据</td></tr></table></div>
+<div class=tw><table><tr><td>restic/restic</td><td>实测通过</td><td>trials/t1_result.json：0.18.0，11 个文件，check --read-data 通过，恢复后与原目录一致，改动原文件后比对显示不同</td></tr></table></div>
+<div class=tw><table><tr><td>FiloSottile/age</td><td>实测通过</td><td>trials/t2_result.json：1.2.1，解密后 SHA-256 一致，密文中无明文，错误钥匙被拒绝</td></tr></table></div>
+<div class=tw><table><tr><td>Parchive/par2cmdline</td><td>实测通过</td><td>trials/t3_result.json：0.8.1，检出损坏，修复后 SHA-256 与原文件一致</td></tr></table></div>
+<h3>线上 HEAD 检查</h3>
+<div class=tw><table><tr><td>路径</td><td>状态</td></tr></table></div>
+<div class=tw><table><tr><td>/</td><td>200</td></tr></table></div>
+<div class=tw><table><tr><td>report.md</td><td>200</td></tr></table></div>
+<div class=tw><table><tr><td>app.js</td><td>200</td></tr></table></div>
+<div class=tw><table><tr><td>lib/core.js</td><td>200</td></tr></table></div>
+<div class=tw><table><tr><td>data/seed.js</td><td>200</td></tr></table></div>
+<div class=tw><table><tr><td>assets/img-data.js</td><td>200</td></tr></table></div>
+<div class=tw><table><tr><td>media/branches.svg</td><td>200</td></tr></table></div>
+<div class=tw><table><tr><td>media/repos/01.svg</td><td>200</td></tr></table></div>
+<div class=tw><table><tr><td>.nojekyll</td><td>200</td></tr></table></div>
+<div class=tw><table><tr><td>trials/VERIFY.md</td><td>200</td></tr></table></div>
+<h3>部署说明</h3>
+<ul>
+<li>提交：main 与 gh-pages 当前都是 9469b73（2026-12-17 18:53 上海时间，「上线：对话 31 十项内容与交互工具」）；本页是下一次推送，加入线上验证结果。</li>
+<li>GitHub Pages 从 gh-pages 分支托管，没有使用 Actions；根目录有 .nojekyll。</li>
+<li>12-22 核对：本地 index.html、report.md、app.js 与线上内容的 SHA-256 一致。</li>
+<li>对话里的资料与说法没有独立核验，标注「来源：用户 Grok 对话，未独立核验」；文件夹名称和演练步骤为本站建议值。</li>
+</ul></section></main>
 <footer>对话 31 · 家庭数字资料交接档案袋 · 代码 MIT · <a href="report.md">report.md</a> · <a href="https://github.com/wulinjun007/chat-31-family-handover-kit">GitHub</a></footer>
 <script src="assets/img-data.js"></script><script>document.querySelectorAll('img[data-img]').forEach(function(i){var s=(window.IMG||{})[i.dataset.img];if(s)i.src=s;});</script>
 <script src="data/seed.js"></script><script src="lib/core.js"></script><script src="app.js"></script>
